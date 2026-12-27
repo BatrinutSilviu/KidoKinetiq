@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   title: "Kidokinetiq — recuperare și prevenție",
   description: "Kinetoterapie specializată pentru copii cu afecțiuni neurologice. Hidrokinetoterapie, terapie acvatică și recuperare medicală pediatrică.",
   metadataBase: new URL(SITE_URL),
-  alternates: { canonical: "./" }, // each page's own address
+  alternates: { canonical: "./" }, // each page's own address (the home page sets its own: on Vercel this gives /index)
   // The link preview (WhatsApp, Facebook); its title and description are the page's.
-  openGraph: { type: "website", locale: "ro_RO", siteName: "Kidokinetiq", url: "./", images: ["/logo.png"] },
+  openGraph: { type: "website", locale: "ro_RO", siteName: "Kidokinetiq", images: ["/logo.png"] },
   twitter: { card: "summary" },
 };
 

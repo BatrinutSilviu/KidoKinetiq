@@ -14,9 +14,13 @@ export default function TestimonialsPreview({ testimonials }: { testimonials: Te
   const [picked, setPicked] = useState<Testimonial[]>([])
 
   useEffect(() => {
-    const pool = testimonials.filter((t) => t.text.length <= 200)
-    const shuffled = [...pool].sort(() => Math.random() - 0.5)
-    setPicked(shuffled.slice(0, 3))
+    // Picked in the browser: a random choice made on the server wouldn't match the page's first render.
+    const frame = requestAnimationFrame(() => {
+      const pool = testimonials.filter((t) => t.text.length <= 200)
+      const shuffled = [...pool].sort(() => Math.random() - 0.5)
+      setPicked(shuffled.slice(0, 3))
+    })
+    return () => cancelAnimationFrame(frame)
   }, [testimonials])
 
   if (picked.length === 0) return null

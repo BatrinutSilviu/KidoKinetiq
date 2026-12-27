@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { client } from '@/sanity/lib/client'
 import { servicesQuery, testimonialsQuery, postsQuery } from '@/sanity/lib/queries'
@@ -5,6 +6,8 @@ import BlogCard from '@/components/BlogCard'
 import { HeroShapes, DarkShapes, PageHeaderShapes } from '@/components/Shapes'
 import TestimonialsPreview from '@/components/TestimonialsPreview'
 import { jsonLd, practice } from '@/lib/seo'
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export const revalidate = 60
 
