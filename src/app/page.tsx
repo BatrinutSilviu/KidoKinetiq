@@ -4,6 +4,7 @@ import { servicesQuery, testimonialsQuery, postsQuery } from '@/sanity/lib/queri
 import BlogCard from '@/components/BlogCard'
 import { HeroShapes, DarkShapes, PageHeaderShapes } from '@/components/Shapes'
 import TestimonialsPreview from '@/components/TestimonialsPreview'
+import { jsonLd, practice } from '@/lib/seo'
 
 export const revalidate = 60
 
@@ -16,6 +17,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(practice)} />
       {/* Hero */}
       <section className="relative overflow-hidden bg-cream py-16 sm:py-28 px-6">
         <HeroShapes />

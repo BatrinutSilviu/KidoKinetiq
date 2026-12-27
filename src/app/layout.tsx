@@ -3,6 +3,7 @@ import { Nunito } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { SITE_URL } from "@/lib/seo";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -13,6 +14,11 @@ const nunito = Nunito({
 export const metadata: Metadata = {
   title: "Kidokinetiq — recuperare și prevenție",
   description: "Kinetoterapie specializată pentru copii cu afecțiuni neurologice. Hidrokinetoterapie, terapie acvatică și recuperare medicală pediatrică.",
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "./" }, // each page's own address
+  // The link preview (WhatsApp, Facebook); its title and description are the page's.
+  openGraph: { type: "website", locale: "ro_RO", siteName: "Kidokinetiq", url: "./", images: ["/logo.png"] },
+  twitter: { card: "summary" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
