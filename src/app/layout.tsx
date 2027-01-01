@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
+import { Figtree } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/seo";
 
-const nunito = Nunito({
+const figtree = Figtree({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "600", "700", "800", "900"],
-  variable: "--font-sans",
+  variable: "--font-figtree",
 });
 
 export const metadata: Metadata = {
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ro" className={nunito.variable}>
+    <html lang="ro" className={figtree.variable}>
       <body className="min-h-screen flex flex-col bg-cream antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>

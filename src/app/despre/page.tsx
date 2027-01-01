@@ -27,7 +27,7 @@ export default async function AboutPage() {
       <section className="bg-white py-12 sm:py-16 px-5 sm:px-6">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-center">
           <div>
-            <h2 className="text-3xl font-900 text-navy mb-5">Cine suntem</h2>
+            <h2 className="text-3xl font-bold text-navy mb-5">Cine suntem</h2>
             <div className="space-y-4 text-navy/65 leading-relaxed">
               <p>
                 Kidokinetiq a pornit dintr-o nevoie reală — aceea de a completa parcursul
@@ -56,8 +56,8 @@ export default async function AboutPage() {
               { number: '100%', label: 'Dedicare' },
             ].map((stat) => (
               <div key={stat.label} className="bg-cream rounded-3xl p-4 sm:p-6 text-center hover:-translate-y-1 transition-transform duration-200">
-                <div className="text-4xl font-900 text-teal mb-1">{stat.number}</div>
-                <div className="text-navy/60 text-sm font-700">{stat.label}</div>
+                <div className="text-4xl font-bold text-teal mb-1">{stat.number}</div>
+                <div className="text-navy/60 text-sm font-semibold">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -67,7 +67,7 @@ export default async function AboutPage() {
       {/* Values */}
       <section className="bg-teal-soft py-12 sm:py-16 px-5 sm:px-6 rounded-t-[2.5rem]">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-900 text-navy text-center mb-8 sm:mb-12">Valorile noastre</h2>
+          <h2 className="text-3xl font-bold text-navy text-center mb-8 sm:mb-12">Valorile noastre</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               { icon: '🎮', title: 'Terapie prin joacă', desc: 'Integrăm jocul în fiecare ședință — un copil fericit progresează mai repede.' },
@@ -76,7 +76,7 @@ export default async function AboutPage() {
             ].map((v) => (
               <div key={v.title} className="bg-white rounded-3xl p-6 sm:p-8 text-center hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
                 <span className="text-5xl mb-5 block">{v.icon}</span>
-                <h3 className="font-800 text-navy text-xl mb-3">{v.title}</h3>
+                <h3 className="font-semibold text-navy text-xl mb-3">{v.title}</h3>
                 <p className="text-navy/60 text-sm leading-relaxed">{v.desc}</p>
               </div>
             ))}
@@ -88,7 +88,7 @@ export default async function AboutPage() {
       <section className="bg-white py-12 sm:py-16 px-5 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-8 sm:mb-12">
-            <h2 className="text-3xl font-900 text-navy mb-3">Echipa noastră</h2>
+            <h2 className="text-3xl font-bold text-navy mb-3">Echipa noastră</h2>
             <p className="text-navy/55">Oamenii dedicați din spatele fiecărei ședințe de terapie</p>
           </div>
 
@@ -115,11 +115,11 @@ export default async function AboutPage() {
                       <span className="absolute inset-0 flex items-center justify-center text-5xl">👤</span>
                     )}
                   </div>
-                  <h3 className="font-900 text-navy text-xl mb-1">{member.name}</h3>
+                  <h3 className="font-bold text-navy text-xl mb-1">{member.name}</h3>
                   {member.role && (
                     <div className="flex flex-wrap justify-center gap-2 mb-3">
                       {(Array.isArray(member.role) ? member.role : [member.role]).map((r: string) => (
-                        <span key={r} className="inline-block bg-teal-soft text-navy font-700 text-xs px-3 py-1 rounded-full">
+                        <span key={r} className="inline-block bg-teal-soft text-navy font-semibold text-xs px-3 py-1 rounded-full">
                           {r}
                         </span>
                       ))}
@@ -128,8 +128,8 @@ export default async function AboutPage() {
                   {member.bio && <p className="text-navy/60 text-sm leading-relaxed">{member.bio}</p>}
                   {member.experienta && (
                     <div className="border-t border-navy/10 mt-4 pt-4">
-                      <p className="text-navy/50 text-xs font-700 uppercase tracking-widest mb-1">Experiență</p>
-                      <p className="text-navy font-900">{member.experienta}</p>
+                      <p className="text-navy/50 text-xs font-semibold uppercase tracking-widest mb-1">Experiență</p>
+                      <p className="text-navy font-bold">{member.experienta}</p>
                     </div>
                   )}
                 </div>
@@ -142,9 +142,9 @@ export default async function AboutPage() {
       {/* CTA */}
       <section className="bg-navy rounded-t-[2.5rem] py-12 sm:py-16 px-5 sm:px-6">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-900 text-white mb-4">Hai să ne cunoaștem</h2>
+          <h2 className="text-3xl font-bold text-white mb-4">Hai să ne cunoaștem</h2>
           <p className="text-white/60 mb-8 leading-relaxed">Programează o evaluare inițială și află cum te putem ajuta.</p>
-          <Link href="/contact" className="inline-block bg-teal text-navy font-900 px-10 py-4 rounded-full hover:brightness-110 transition-all">
+          <Link href="/contact" className="inline-block bg-teal text-navy font-bold px-10 py-4 rounded-full hover:brightness-110 transition-all">
             Programează acum →
           </Link>
         </div>

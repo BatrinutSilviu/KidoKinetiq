@@ -43,7 +43,7 @@ export default function Navbar() {
             className="group-hover:scale-105 transition-transform duration-200 drop-shadow-sm"
             loading="eager"
           />
-          <span className="-mt-3 text-[13px] font-900 text-navy/60 uppercase tracking-[0.22em]">
+          <span className="-mt-3 text-[13px] font-bold text-navy/60 uppercase tracking-[0.22em]">
             Pași Mici · Victorii Mari
           </span>
         </Link>
@@ -56,7 +56,7 @@ export default function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-white/80 hover:text-white font-700 text-base px-3 lg:px-5 py-2.5 rounded-lg hover:bg-white/10 transition-all"
+              className="text-white/80 hover:text-white font-semibold text-base px-3 lg:px-5 py-2.5 rounded-lg hover:bg-white/10 transition-all"
             >
               {l.label}
             </Link>
@@ -64,7 +64,7 @@ export default function Navbar() {
           <span className="w-px h-5 bg-white/20 mx-2" />
           <Link
             href="/contact"
-            className="bg-teal text-navy font-900 px-6 py-2 rounded-full hover:brightness-110 transition-all text-base whitespace-nowrap"
+            className="bg-teal text-navy font-bold px-6 py-2 rounded-full hover:brightness-110 transition-all text-base whitespace-nowrap"
           >
             Programare →
           </Link>
@@ -82,7 +82,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="flex items-center h-11 bg-teal text-navy font-900 text-sm px-5 rounded-full"
+              className="flex items-center h-11 bg-teal text-navy font-bold text-sm px-5 rounded-full"
             >
               Programare
             </Link>
@@ -112,7 +112,7 @@ export default function Navbar() {
               href={l.href}
               onClick={() => setOpen(false)}
               aria-current={isCurrent(l.href) ? 'page' : undefined}
-              className={`flex items-center min-h-12 px-4 rounded-xl font-700 text-lg ${isCurrent(l.href) ? 'bg-white/10 text-teal' : 'text-white'}`}
+              className={`flex items-center min-h-12 px-4 rounded-xl font-semibold text-lg ${isCurrent(l.href) ? 'bg-white/10 text-teal' : 'text-white'}`}
             >
               {l.label}
             </Link>

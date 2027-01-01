@@ -34,17 +34,17 @@ export default function BlogCard({ post }: { post: Post }) {
 
       <div className="p-6 flex flex-col flex-1">
         {post.categories && post.categories.length > 0 && (
-          <span className="inline-block bg-purple-soft text-navy font-700 text-xs px-3 py-1 rounded-full mb-3 self-start">
+          <span className="inline-block bg-purple-soft text-navy font-semibold text-xs px-3 py-1 rounded-full mb-3 self-start">
             {post.categories[0]}
           </span>
         )}
-        <h3 className="font-800 text-navy text-lg leading-snug mb-2 group-hover:text-teal transition-colors">
+        <h3 className="font-semibold text-navy text-lg leading-snug mb-2 group-hover:text-teal transition-colors">
           {post.title}
         </h3>
         {post.excerpt && (
           <p className="text-navy/60 text-sm leading-relaxed flex-1">{post.excerpt}</p>
         )}
-        <time className="text-xs text-navy/40 mt-4 block font-600">
+        <time className="text-xs text-navy/40 mt-4 block font-medium">
           {new Date(post.publishedAt).toLocaleDateString('ro-RO', { year: 'numeric', month: 'long', day: 'numeric' })}
         </time>
       </div>

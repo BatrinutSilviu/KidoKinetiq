@@ -28,8 +28,8 @@ export default function ContactPage() {
           ].map((item) => (
             <div key={item.label} className={`relative bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 text-center hover:-translate-y-1 hover:shadow-md transition-all duration-200 ${item.href ? 'max-md:col-span-2' : ''}`}>
               <span className="text-2xl sm:text-3xl mb-2 block">{item.icon}</span>
-              <p className="text-[10px] sm:text-xs font-700 text-navy/40 uppercase tracking-widest mb-1">{item.label}</p>
-              <p className={`font-800 text-navy md:text-xs lg:text-sm break-words ${item.href ? 'text-base' : 'text-sm'}`}>
+              <p className="text-[10px] sm:text-xs font-semibold text-navy/40 uppercase tracking-widest mb-1">{item.label}</p>
+              <p className={`font-semibold text-navy md:text-xs lg:text-sm break-words ${item.href ? 'text-base' : 'text-sm'}`}>
                 {/* The link covers the whole card, so a tap anywhere on it works. */}
                 {item.href ? <a href={item.href} className="after:absolute after:inset-0">{item.value.split('@').map((part, i) => <Fragment key={part}>{i > 0 && <>@<wbr /></>}{part}</Fragment>)}</a> : item.value}
               </p>
@@ -42,7 +42,7 @@ export default function ContactPage() {
 
           {/* Form — wider */}
           <div className="md:col-span-3 bg-white rounded-3xl p-5 sm:p-8 md:p-10">
-            <h2 className="text-2xl font-900 text-navy mb-1">Trimite un mesaj</h2>
+            <h2 className="text-2xl font-bold text-navy mb-1">Trimite un mesaj</h2>
             <p className="text-navy/50 text-sm mb-7">Îți răspundem în maxim 24 de ore.</p>
             <ContactForm />
           </div>
@@ -52,7 +52,7 @@ export default function ContactPage() {
 
             {/* Next steps */}
             <div className="bg-navy rounded-3xl p-6 sm:p-8 flex-1">
-              <h3 className="text-lg font-900 text-white mb-6">Ce urmează?</h3>
+              <h3 className="text-lg font-bold text-white mb-6">Ce urmează?</h3>
               <div className="space-y-5">
                 {[
                   { step: '01', icon: '✉️', title: 'Trimiți mesajul', desc: 'Completezi formularul și ne descrii situația.' },
@@ -63,7 +63,7 @@ export default function ContactPage() {
                   <div key={s.step} className="flex gap-4 items-start">
                     <span className="text-xl shrink-0 mt-0.5">{s.icon}</span>
                     <div>
-                      <p className="font-800 text-white text-sm">{s.title}</p>
+                      <p className="font-semibold text-white text-sm">{s.title}</p>
                       <p className="text-white/50 text-xs leading-relaxed">{s.desc}</p>
                     </div>
                   </div>
@@ -73,12 +73,12 @@ export default function ContactPage() {
 
             {/* Social */}
             <div className="bg-teal-soft rounded-3xl p-6">
-              <p className="text-xs font-700 text-navy/50 uppercase tracking-widest mb-4">Urmărește-ne</p>
+              <p className="text-xs font-semibold text-navy/50 uppercase tracking-widest mb-4">Urmărește-ne</p>
               <div className="flex gap-3">
-                <a href="https://www.facebook.com/kidokinetiq" target="_blank" rel="noopener noreferrer" className="flex-1 bg-white text-navy font-800 text-sm py-3 rounded-2xl text-center hover:-translate-y-0.5 hover:shadow-md transition-all">
+                <a href="https://www.facebook.com/kidokinetiq" target="_blank" rel="noopener noreferrer" className="flex-1 bg-white text-navy font-semibold text-sm py-3 rounded-2xl text-center hover:-translate-y-0.5 hover:shadow-md transition-all">
                   Facebook
                 </a>
-                <a href="https://www.instagram.com/kidokinetiq/" target="_blank" rel="noopener noreferrer" className="flex-1 bg-white text-navy font-800 text-sm py-3 rounded-2xl text-center hover:-translate-y-0.5 hover:shadow-md transition-all">
+                <a href="https://www.instagram.com/kidokinetiq/" target="_blank" rel="noopener noreferrer" className="flex-1 bg-white text-navy font-semibold text-sm py-3 rounded-2xl text-center hover:-translate-y-0.5 hover:shadow-md transition-all">
                   Instagram
                 </a>
               </div>

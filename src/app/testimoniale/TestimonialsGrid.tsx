@@ -63,7 +63,7 @@ export default function TestimonialsGrid({ testimonials }: { testimonials: Testi
         >
           <p className="text-navy/70 text-sm leading-relaxed flex-1">„{t.text}&quot;</p>
           <div className="border-t border-navy/10 pt-4">
-            <p className="font-800 text-navy text-sm">{t.name}</p>
+            <p className="font-semibold text-navy text-sm">{t.name}</p>
             {t.relation && <p className="text-navy/50 text-xs mt-0.5">{t.relation}</p>}
           </div>
         </div>

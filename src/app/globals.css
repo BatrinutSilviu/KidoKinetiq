@@ -9,19 +9,24 @@
   --color-purple:       #c49ad6;
   --color-purple-soft:  #f0e8f8;
   --color-cream:        #f9f8ff;
+}
 
-  --font-sans: 'Nunito', sans-serif;
-
-  /* Tailwind has no numeric weights of its own: these make font-600 … font-900 work. */
-  --font-weight-600: 600;
-  --font-weight-700: 700;
-  --font-weight-800: 800;
-  --font-weight-900: 900;
+/* The font itself is loaded in layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-figtree), sans-serif;
 }
 
 body {
   background-color: #f9f8ff;
   color: #1e3870;
+}
+
+/* Large titles: slightly tighter letters and evenly balanced lines. */
+@layer base {
+  h1, h2 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
 }
 
 .scrollbar-none {

@@ -55,23 +55,23 @@ export default async function BlogPostPage({ params }: Props) {
         datePublished: post.publishedAt, dateModified: post._updatedAt, mainEntityOfPage: postUrl(slug),
         publisher: { '@type': 'Organization', name: practice.name, logo: practice.logo, url: practice.url },
       })} />
-      <Link href="/blog" className="inline-flex items-center gap-2 text-navy font-700 hover:text-teal transition-colors py-2.5 mb-4 sm:mb-8">
+      <Link href="/blog" className="inline-flex items-center gap-2 text-navy font-semibold hover:text-teal transition-colors py-2.5 mb-4 sm:mb-8">
         ← Înapoi la blog
       </Link>
 
       {post.categories && post.categories.length > 0 && (
         <div className="flex gap-2 flex-wrap mb-4">
           {post.categories.map((c: string) => (
-            <span key={c} className="bg-purple-soft text-navy font-700 text-xs px-3 py-1 rounded-full">
+            <span key={c} className="bg-purple-soft text-navy font-semibold text-xs px-3 py-1 rounded-full">
               {c}
             </span>
           ))}
         </div>
       )}
 
-      <h1 className="text-2xl sm:text-3xl md:text-4xl font-900 text-navy mb-4 leading-tight">{post.title}</h1>
+      <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-navy mb-4 leading-tight">{post.title}</h1>
 
-      <time className="text-navy/40 text-sm font-600 block mb-6 sm:mb-10">
+      <time className="text-navy/40 text-sm font-medium block mb-6 sm:mb-10">
         {new Date(post.publishedAt).toLocaleDateString('ro-RO', { year: 'numeric', month: 'long', day: 'numeric' })}
       </time>
 
@@ -81,7 +81,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       )}
 
-      <div className="prose sm:prose-lg max-w-none break-words prose-headings:font-900 prose-headings:text-navy prose-p:text-navy/70 prose-a:text-teal">
+      <div className="prose sm:prose-lg max-w-none break-words prose-headings:font-bold prose-headings:text-navy prose-p:text-navy/70 prose-a:text-teal">
         <PortableText value={post.body} />
       </div>
     </article>

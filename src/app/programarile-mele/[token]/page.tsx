@@ -46,7 +46,7 @@ function AppointmentCard({ appt }: { appt: Appointment }) {
       <div className="flex items-center gap-4 flex-1">
         <span className="text-3xl shrink-0">{appt.service?.icon || '🗓️'}</span>
         <div>
-          <p className="font-900 text-navy">
+          <p className="font-bold text-navy">
             {date.toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
           </p>
           <p className="text-navy/50 text-sm">
@@ -54,10 +54,10 @@ function AppointmentCard({ appt }: { appt: Appointment }) {
             {appt.duration ? ` · ${appt.duration}` : ''}
             {appt.location ? ` · ${appt.location}` : ''}
           </p>
-          {appt.service?.title && <p className="text-navy/70 text-sm font-700 mt-1">{appt.service.title}</p>}
+          {appt.service?.title && <p className="text-navy/70 text-sm font-semibold mt-1">{appt.service.title}</p>}
         </div>
       </div>
-      <span className={`self-start sm:self-center text-xs font-800 uppercase tracking-widest px-4 py-2 rounded-full ${statusStyles[appt.status]}`}>
+      <span className={`self-start sm:self-center text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full ${statusStyles[appt.status]}`}>
         {statusLabels[appt.status]}
       </span>
     </div>
@@ -87,11 +87,11 @@ export default async function MyAppointmentsPage({ params }: { params: Promise<{
         <div className="max-w-2xl mx-auto px-5 sm:px-6 py-10 sm:py-16 text-center">
           <div className="bg-white rounded-3xl p-7 sm:p-14">
             <span className="text-6xl mb-6 block">🔗</span>
-            <h2 className="text-2xl font-900 text-navy mb-3">Acest link nu este valid</h2>
+            <h2 className="text-2xl font-bold text-navy mb-3">Acest link nu este valid</h2>
             <p className="text-navy/50 mb-8">
               Verifică dacă ai accesat linkul complet primit de la noi, sau contactează-ne pentru un link nou.
             </p>
-            <Link href="/contact" className="inline-block bg-teal text-navy font-900 px-8 py-3 rounded-full hover:brightness-110 transition-all">
+            <Link href="/contact" className="inline-block bg-teal text-navy font-bold px-8 py-3 rounded-full hover:brightness-110 transition-all">
               Contactează-ne →
             </Link>
           </div>
@@ -108,7 +108,7 @@ export default async function MyAppointmentsPage({ params }: { params: Promise<{
 
       <div className="max-w-3xl mx-auto px-5 sm:px-6 py-10 sm:py-16 space-y-10 sm:space-y-12">
         <section>
-          <h2 className="text-xl font-900 text-navy mb-5">Programări viitoare</h2>
+          <h2 className="text-xl font-bold text-navy mb-5">Programări viitoare</h2>
           {upcoming.length > 0 ? (
             <div className="space-y-4">
               {upcoming.map((appt) => (
@@ -125,7 +125,7 @@ export default async function MyAppointmentsPage({ params }: { params: Promise<{
 
         {past.length > 0 && (
           <section>
-            <h2 className="text-xl font-900 text-navy mb-5">Istoric</h2>
+            <h2 className="text-xl font-bold text-navy mb-5">Istoric</h2>
             <div className="space-y-4">
               {past.map((appt) => (
                 <AppointmentCard key={appt._id} appt={appt} />
