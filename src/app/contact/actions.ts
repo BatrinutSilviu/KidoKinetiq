@@ -36,9 +36,9 @@ async function sendEmail(f: ContactFields) {
   const { error } = await resend.emails.send({
     from: 'Kidokinetiq Contact <onboarding@resend.dev>',
     to: 'kidokinetiq.contact@gmail.com',
-    replyTo: f.email,
+    replyTo: f.email || undefined,
     subject: `Mesaj nou de la ${f.name} ${f.surname}`.replace(/\s+/g, ' '),
-    text: `Nume: ${f.name} ${f.surname}\nEmail: ${f.email}\nTelefon: ${f.phone || 'N/A'}\n\nMesaj:\n${f.message}`,
+    text: `Nume: ${f.name} ${f.surname}\nTelefon: ${f.phone}\nEmail: ${f.email || 'N/A'}\n\nMesaj:\n${f.message}`,
   })
   if (error) throw new Error(`${error.name} (${error.statusCode})`)
 }
@@ -48,8 +48,11 @@ export async function sendContactMessage(_prevState: ContactState, formData: For
   if (formData.get('website')) return { success: true }
 
   const values = read(formData)
-  if (!values.name || !values.surname || !values.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
-    return { success: false, error: 'Completează numele, prenumele, o adresă de email validă și mesajul.', values }
+  if (!values.name || !values.surname || !values.message || !/(\D*\d){6}/.test(values.phone)) {
+    return { success: false, error: 'Completează numele, prenumele, un număr de telefon valid și mesajul.', values }
+  }
+  if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
+    return { success: false, error: 'Adresa de email nu este validă. Corecteaz-o sau lasă câmpul gol.', values }
   }
 
   // Both at once: the message got through if either did. The log never holds what was written.
