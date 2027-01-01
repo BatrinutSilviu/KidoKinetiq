@@ -1,12 +1,12 @@
 'use client'
 
 import { useActionState } from 'react'
-import { sendContactEmail } from './actions'
+import { sendContactMessage, type ContactState } from './actions'
 
-const initialState = { success: false }
+const initialState: ContactState = { success: false }
 
 export default function ContactForm() {
-  const [state, formAction, pending] = useActionState(sendContactEmail, initialState)
+  const [state, formAction, pending] = useActionState(sendContactMessage, initialState)
 
   if (state.success) {
     return (
@@ -24,14 +24,14 @@ export default function ContactForm() {
         <div>
           <label htmlFor="contact-name" className="block text-xs font-semibold text-navy/60 uppercase tracking-widest mb-1.5">Nume</label>
           <input
-            type="text" id="contact-name" name="name" autoComplete="family-name" required placeholder="Popescu"
+            type="text" id="contact-name" name="name" defaultValue={state.values?.name} maxLength={60} autoComplete="family-name" required placeholder="Popescu"
             className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-base sm:text-sm text-navy font-medium focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
           />
         </div>
         <div>
           <label htmlFor="contact-surname" className="block text-xs font-semibold text-navy/60 uppercase tracking-widest mb-1.5">Prenume</label>
           <input
-            type="text" id="contact-surname" name="surname" autoComplete="given-name" required placeholder="Ion"
+            type="text" id="contact-surname" name="surname" defaultValue={state.values?.surname} maxLength={60} autoComplete="given-name" required placeholder="Ion"
             className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-base sm:text-sm text-navy font-medium focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
           />
         </div>
@@ -39,28 +39,30 @@ export default function ContactForm() {
       <div>
         <label htmlFor="contact-email" className="block text-xs font-semibold text-navy/60 uppercase tracking-widest mb-1.5">Email</label>
         <input
-          type="email" id="contact-email" name="email" autoComplete="email" required placeholder="ion@exemplu.ro"
+          type="email" id="contact-email" name="email" defaultValue={state.values?.email} maxLength={120} autoComplete="email" required placeholder="ion@exemplu.ro"
           className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-base sm:text-sm text-navy font-medium focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
         />
       </div>
       <div>
         <label htmlFor="contact-phone" className="block text-xs font-semibold text-navy/60 uppercase tracking-widest mb-1.5">Telefon</label>
         <input
-          type="tel" id="contact-phone" name="phone" autoComplete="tel" placeholder="+40 700 000 000"
+          type="tel" id="contact-phone" name="phone" defaultValue={state.values?.phone} maxLength={60} autoComplete="tel" placeholder="+40 700 000 000"
           className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-base sm:text-sm text-navy font-medium focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
         />
       </div>
       <div>
         <label htmlFor="contact-message" className="block text-xs font-semibold text-navy/60 uppercase tracking-widest mb-1.5">Mesaj</label>
         <textarea
-          id="contact-message" name="message" rows={4} required
+          id="contact-message" name="message" defaultValue={state.values?.message} maxLength={5000} rows={4} required
           placeholder="Descrie situația copilului și ce servicii te interesează..."
           className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-base sm:text-sm text-navy font-medium focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors resize-none"
         />
       </div>
-      {state.success === false && (state as { success: boolean; error?: boolean }).error && (
-        <p className="text-red-500 text-sm">A apărut o eroare. Încearcă din nou.</p>
-      )}
+      {/* Hidden from people; robots that fill in every field give themselves away. */}
+      <div className="hidden" aria-hidden="true">
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+      {state.error && <p role="alert" className="text-red-500 text-sm">{state.error}</p>}
       <button
         type="submit"
         disabled={pending}
