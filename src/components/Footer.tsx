@@ -2,8 +2,8 @@ import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer className="bg-navy text-white mt-20 rounded-t-[2.5rem]">
-      <div className="max-w-6xl mx-auto px-6 py-14 grid grid-cols-1 md:grid-cols-3 gap-10">
+    <footer className="bg-navy text-white mt-12 sm:mt-20 rounded-t-[2.5rem]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 py-10 sm:py-14 grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
         <div>
           <p className="text-2xl font-900 text-white mb-1">Kidokinetiq</p>
           <p className="text-xs font-700 text-teal uppercase tracking-widest mb-4">Pași Mici. Victorii Mari.</p>
@@ -13,8 +13,8 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="font-800 text-white mb-4">Navigare</h4>
-          <ul className="space-y-2 text-sm">
+          <h4 className="font-800 text-white mb-1 md:mb-4">Navigare</h4>
+          <ul className="md:space-y-2 max-md:grid max-md:grid-cols-2 text-sm">
             {[
               { href: '/despre', label: 'Despre noi' },
               { href: '/servicii', label: 'Servicii' },
@@ -23,7 +23,7 @@ export default function Footer() {
               { href: '/contact', label: 'Contact' },
             ].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-white/70 hover:text-teal transition-colors">
+                <Link href={l.href} className="max-md:flex max-md:items-center max-md:min-h-11 text-white/70 hover:text-teal transition-colors">
                   {l.label}
                 </Link>
               </li>
@@ -32,10 +32,10 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="font-800 text-white mb-4">Contact</h4>
-          <div className="space-y-2 text-sm text-white/70">
-            <p>📧 kidokinetiq.contact@gmail.com</p>
-            <p>📞 0756 878 820</p>
+          <h4 className="font-800 text-white mb-1 md:mb-4">Contact</h4>
+          <div className="md:space-y-2 text-sm text-white/70">
+            <a href="mailto:kidokinetiq.contact@gmail.com" className="flex items-center max-md:min-h-11 hover:text-teal transition-colors">📧 kidokinetiq.contact@gmail.com</a>
+            <a href="tel:+40756878820" className="flex items-center max-md:min-h-11 hover:text-teal transition-colors">📞 0756 878 820</a>
           </div>
         </div>
       </div>

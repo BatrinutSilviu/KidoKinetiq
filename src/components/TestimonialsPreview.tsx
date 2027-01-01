@@ -28,7 +28,7 @@ export default function TestimonialsPreview({ testimonials }: { testimonials: Te
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {picked.map((t) => (
-        <div key={t._id} className="bg-white rounded-3xl p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
+        <div key={t._id} className="bg-white rounded-3xl p-6 sm:p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
           <div className="text-purple text-4xl font-900 leading-none mb-3">&ldquo;</div>
           <p className="text-navy/70 mb-5 leading-relaxed text-sm">{t.text}</p>
           <div>

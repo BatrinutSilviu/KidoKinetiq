@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import PageHero from '@/components/PageHero'
 import ContactForm from './ContactForm'
 
@@ -15,20 +16,23 @@ export default function ContactPage() {
         subtitle="Suntem bucuroși să răspundem întrebărilor tale și să programăm o evaluare pentru tine."
       />
 
-      <div className="max-w-5xl mx-auto px-6 py-16 space-y-10">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 py-10 sm:py-16 space-y-6 sm:space-y-10">
 
         {/* Quick info pills */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           {[
-            { icon: '📞', label: 'Telefon', value: '0756 878 820' },
-            { icon: '📧', label: 'Email', value: 'kidokinetiq.contact@gmail.com' },
+            { icon: '📞', label: 'Telefon', value: '0756 878 820', href: 'tel:+40756878820' },
+            { icon: '📧', label: 'Email', value: 'kidokinetiq.contact@gmail.com', href: 'mailto:kidokinetiq.contact@gmail.com' },
             { icon: '📍', label: 'Adresă', value: 'Arad & Timișoara' },
             { icon: '🕐', label: 'Program', value: 'Luni–Sâmbătă' },
           ].map((item) => (
-            <div key={item.label} className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 text-center hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+            <div key={item.label} className={`relative bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 text-center hover:-translate-y-1 hover:shadow-md transition-all duration-200 ${item.href ? 'max-md:col-span-2' : ''}`}>
               <span className="text-2xl sm:text-3xl mb-2 block">{item.icon}</span>
               <p className="text-[10px] sm:text-xs font-700 text-navy/40 uppercase tracking-widest mb-1">{item.label}</p>
-              <p className="font-800 text-navy text-xs sm:text-sm break-all">{item.value}</p>
+              <p className={`font-800 text-navy md:text-xs lg:text-sm break-words ${item.href ? 'text-base' : 'text-sm'}`}>
+                {/* The link covers the whole card, so a tap anywhere on it works. */}
+                {item.href ? <a href={item.href} className="after:absolute after:inset-0">{item.value.split('@').map((part, i) => <Fragment key={part}>{i > 0 && <>@<wbr /></>}{part}</Fragment>)}</a> : item.value}
+              </p>
             </div>
           ))}
         </div>
@@ -47,7 +51,7 @@ export default function ContactPage() {
           <div className="md:col-span-2 flex flex-col gap-6">
 
             {/* Next steps */}
-            <div className="bg-navy rounded-3xl p-8 flex-1">
+            <div className="bg-navy rounded-3xl p-6 sm:p-8 flex-1">
               <h3 className="text-lg font-900 text-white mb-6">Ce urmează?</h3>
               <div className="space-y-5">
                 {[
@@ -71,10 +75,10 @@ export default function ContactPage() {
             <div className="bg-teal-soft rounded-3xl p-6">
               <p className="text-xs font-700 text-navy/50 uppercase tracking-widest mb-4">Urmărește-ne</p>
               <div className="flex gap-3">
-                <a href="https://www.facebook.com/kidokinetiq" target="_blank" rel="noopener noreferrer" className="flex-1 bg-white text-navy font-800 text-sm py-2.5 rounded-2xl text-center hover:-translate-y-0.5 hover:shadow-md transition-all">
+                <a href="https://www.facebook.com/kidokinetiq" target="_blank" rel="noopener noreferrer" className="flex-1 bg-white text-navy font-800 text-sm py-3 rounded-2xl text-center hover:-translate-y-0.5 hover:shadow-md transition-all">
                   Facebook
                 </a>
-                <a href="https://www.instagram.com/kidokinetiq/" target="_blank" rel="noopener noreferrer" className="flex-1 bg-white text-navy font-800 text-sm py-2.5 rounded-2xl text-center hover:-translate-y-0.5 hover:shadow-md transition-all">
+                <a href="https://www.instagram.com/kidokinetiq/" target="_blank" rel="noopener noreferrer" className="flex-1 bg-white text-navy font-800 text-sm py-3 rounded-2xl text-center hover:-translate-y-0.5 hover:shadow-md transition-all">
                   Instagram
                 </a>
               </div>

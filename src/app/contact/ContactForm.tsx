@@ -10,7 +10,7 @@ export default function ContactForm() {
 
   if (state.success) {
     return (
-      <div className="bg-teal-soft rounded-3xl p-10 text-center">
+      <div className="bg-teal-soft rounded-3xl p-6 sm:p-10 text-center">
         <p className="text-4xl mb-4">✅</p>
         <h3 className="font-900 text-navy text-xl mb-2">Mesaj trimis!</h3>
         <p className="text-navy/60 text-sm">Îți răspundem în maxim 24 de ore.</p>
@@ -22,40 +22,40 @@ export default function ContactForm() {
     <form className="space-y-4" action={formAction}>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-700 text-navy/60 uppercase tracking-widest mb-1.5">Nume</label>
+          <label htmlFor="contact-name" className="block text-xs font-700 text-navy/60 uppercase tracking-widest mb-1.5">Nume</label>
           <input
-            type="text" name="name" required placeholder="Ion"
-            className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-sm text-navy font-600 focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
+            type="text" id="contact-name" name="name" autoComplete="family-name" required placeholder="Popescu"
+            className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-base sm:text-sm text-navy font-600 focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
           />
         </div>
         <div>
-          <label className="block text-xs font-700 text-navy/60 uppercase tracking-widest mb-1.5">Prenume</label>
+          <label htmlFor="contact-surname" className="block text-xs font-700 text-navy/60 uppercase tracking-widest mb-1.5">Prenume</label>
           <input
-            type="text" name="surname" required placeholder="Popescu"
-            className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-sm text-navy font-600 focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
+            type="text" id="contact-surname" name="surname" autoComplete="given-name" required placeholder="Ion"
+            className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-base sm:text-sm text-navy font-600 focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
           />
         </div>
       </div>
       <div>
-        <label className="block text-xs font-700 text-navy/60 uppercase tracking-widest mb-1.5">Email</label>
+        <label htmlFor="contact-email" className="block text-xs font-700 text-navy/60 uppercase tracking-widest mb-1.5">Email</label>
         <input
-          type="email" name="email" required placeholder="ion@exemplu.ro"
-          className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-sm text-navy font-600 focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
+          type="email" id="contact-email" name="email" autoComplete="email" required placeholder="ion@exemplu.ro"
+          className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-base sm:text-sm text-navy font-600 focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
         />
       </div>
       <div>
-        <label className="block text-xs font-700 text-navy/60 uppercase tracking-widest mb-1.5">Telefon</label>
+        <label htmlFor="contact-phone" className="block text-xs font-700 text-navy/60 uppercase tracking-widest mb-1.5">Telefon</label>
         <input
-          type="tel" name="phone" placeholder="+40 700 000 000"
-          className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-sm text-navy font-600 focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
+          type="tel" id="contact-phone" name="phone" autoComplete="tel" placeholder="+40 700 000 000"
+          className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-base sm:text-sm text-navy font-600 focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors"
         />
       </div>
       <div>
-        <label className="block text-xs font-700 text-navy/60 uppercase tracking-widest mb-1.5">Mesaj</label>
+        <label htmlFor="contact-message" className="block text-xs font-700 text-navy/60 uppercase tracking-widest mb-1.5">Mesaj</label>
         <textarea
-          name="message" rows={4} required
+          id="contact-message" name="message" rows={4} required
           placeholder="Descrie situația copilului și ce servicii te interesează..."
-          className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-sm text-navy font-600 focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors resize-none"
+          className="w-full border-2 border-teal-soft rounded-2xl px-4 py-3 text-base sm:text-sm text-navy font-600 focus:outline-none focus:border-teal placeholder:text-navy/25 transition-colors resize-none"
         />
       </div>
       {state.success === false && (state as { success: boolean; error?: boolean }).error && (

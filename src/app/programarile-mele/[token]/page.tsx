@@ -84,8 +84,8 @@ export default async function MyAppointmentsPage({ params }: { params: Promise<{
     return (
       <>
         <PageHero badge="Zona pacientului" title="Link invalid" />
-        <div className="max-w-2xl mx-auto px-6 py-16 text-center">
-          <div className="bg-white rounded-3xl p-10 sm:p-14">
+        <div className="max-w-2xl mx-auto px-5 sm:px-6 py-10 sm:py-16 text-center">
+          <div className="bg-white rounded-3xl p-7 sm:p-14">
             <span className="text-6xl mb-6 block">🔗</span>
             <h2 className="text-2xl font-900 text-navy mb-3">Acest link nu este valid</h2>
             <p className="text-navy/50 mb-8">
@@ -106,7 +106,7 @@ export default async function MyAppointmentsPage({ params }: { params: Promise<{
     <>
       <PageHero badge="Zona pacientului" title={`Bine ai venit, ${patient.name.split(' ')[0]}`} subtitle="Aici poți vedea programările tale la Kidokinetiq." />
 
-      <div className="max-w-3xl mx-auto px-6 py-16 space-y-12">
+      <div className="max-w-3xl mx-auto px-5 sm:px-6 py-10 sm:py-16 space-y-10 sm:space-y-12">
         <section>
           <h2 className="text-xl font-900 text-navy mb-5">Programări viitoare</h2>
           {upcoming.length > 0 ? (

@@ -10,8 +10,8 @@ export default function MyAppointmentsLandingPage() {
   return (
     <>
       <PageHero badge="Zona pacientului" title="Programările tale" />
-      <div className="max-w-2xl mx-auto px-6 py-16 text-center">
-        <div className="bg-white rounded-3xl p-10 sm:p-14">
+      <div className="max-w-2xl mx-auto px-5 sm:px-6 py-10 sm:py-16 text-center">
+        <div className="bg-white rounded-3xl p-7 sm:p-14">
           <span className="text-6xl mb-6 block">📨</span>
           <h2 className="text-2xl font-900 text-navy mb-3">Ai nevoie de linkul tău personal</h2>
           <p className="text-navy/50 mb-8">

@@ -24,6 +24,7 @@ export default function BlogCard({ post }: { post: Post }) {
             src={urlFor(post.mainImage).width(600).height(400).url()}
             alt={post.title}
             fill
+            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 384px"
             className="object-cover group-hover:scale-105 transition-transform duration-300"
           />
         </div>

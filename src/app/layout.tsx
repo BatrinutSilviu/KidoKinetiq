@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/seo";
 
 const nunito = Nunito({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "600", "700", "800", "900"],
   variable: "--font-sans",
 });

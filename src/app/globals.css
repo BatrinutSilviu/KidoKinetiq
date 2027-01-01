@@ -11,6 +11,12 @@
   --color-cream:        #f9f8ff;
 
   --font-sans: 'Nunito', sans-serif;
+
+  /* Tailwind has no numeric weights of its own: these make font-600 … font-900 work. */
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+  --font-weight-800: 800;
+  --font-weight-900: 900;
 }
 
 body {

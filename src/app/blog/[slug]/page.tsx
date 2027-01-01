@@ -49,13 +49,13 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) return notFound()
 
   return (
-    <article className="max-w-3xl mx-auto px-6 py-16">
+    <article className="max-w-3xl mx-auto px-5 sm:px-6 py-8 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         '@type': 'BlogPosting', headline: post.title, description: summary(post), image: previewImage(post), inLanguage: 'ro',
         datePublished: post.publishedAt, dateModified: post._updatedAt, mainEntityOfPage: postUrl(slug),
         publisher: { '@type': 'Organization', name: practice.name, logo: practice.logo, url: practice.url },
       })} />
-      <Link href="/blog" className="inline-flex items-center gap-2 text-navy font-700 hover:text-teal transition-colors mb-10">
+      <Link href="/blog" className="inline-flex items-center gap-2 text-navy font-700 hover:text-teal transition-colors py-2.5 mb-4 sm:mb-8">
         ← Înapoi la blog
       </Link>
 
@@ -71,17 +71,17 @@ export default async function BlogPostPage({ params }: Props) {
 
       <h1 className="text-2xl sm:text-3xl md:text-4xl font-900 text-navy mb-4 leading-tight">{post.title}</h1>
 
-      <time className="text-navy/40 text-sm font-600 block mb-10">
+      <time className="text-navy/40 text-sm font-600 block mb-6 sm:mb-10">
         {new Date(post.publishedAt).toLocaleDateString('ro-RO', { year: 'numeric', month: 'long', day: 'numeric' })}
       </time>
 
       {post.mainImage && (
-        <div className="relative w-full h-72 md:h-96 rounded-3xl overflow-hidden mb-12">
-          <Image src={urlFor(post.mainImage).width(900).height(500).url()} alt={post.title} fill className="object-cover" />
+        <div className="relative w-full h-56 sm:h-72 md:h-96 rounded-3xl overflow-hidden mb-8 sm:mb-12">
+          <Image src={urlFor(post.mainImage).width(900).height(500).url()} alt={post.title} fill sizes="(max-width: 767px) 100vw, 720px" className="object-cover" />
         </div>
       )}
 
-      <div className="prose prose-lg max-w-none prose-headings:font-900 prose-headings:text-navy prose-p:text-navy/70 prose-a:text-teal">
+      <div className="prose sm:prose-lg max-w-none break-words prose-headings:font-900 prose-headings:text-navy prose-p:text-navy/70 prose-a:text-teal">
         <PortableText value={post.body} />
       </div>
     </article>

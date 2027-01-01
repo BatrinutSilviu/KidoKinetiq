@@ -14,6 +14,7 @@ export default function TestimonialsGrid({ testimonials }: { testimonials: Testi
   const refs = useRef<(HTMLDivElement | null)[]>([])
 
   const update = useCallback(() => {
+    if (window.innerWidth < 640) return // phones show every review in full (the fade starts at sm)
     const vh = window.innerHeight
     const next = new Set<string>()
     refs.current.forEach((el, i) => {
@@ -49,15 +50,15 @@ export default function TestimonialsGrid({ testimonials }: { testimonials: Testi
   }, [update])
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
       {testimonials.map((t, i) => (
         <div
           key={t._id}
           ref={(el) => { refs.current[i] = el }}
-          className={`bg-cream rounded-3xl p-8 flex flex-col gap-4 transition-all duration-500 ${
+          className={`bg-cream rounded-3xl p-6 sm:p-8 flex flex-col gap-4 transition-all duration-500 ${
             spotlit.has(t._id)
-              ? 'opacity-100 scale-100 shadow-lg'
-              : 'opacity-30 scale-95'
+              ? 'sm:shadow-lg'
+              : 'sm:opacity-30 sm:scale-95'
           }`}
         >
           <p className="text-navy/70 text-sm leading-relaxed flex-1">„{t.text}&quot;</p>

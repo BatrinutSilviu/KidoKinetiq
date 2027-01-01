@@ -47,12 +47,12 @@ export default async function ServicesPage() {
         subtitle="Kinetoterapie și recuperare pediatrică, prevenție și programe pentru mămici — adaptate nevoilor fiecărei familii."
       />
 
-      <div className="max-w-6xl mx-auto px-6 py-16 space-y-16">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 py-10 sm:py-16 space-y-12 sm:space-y-16">
         {categories.map((cat) => {
           const catServices = services.filter((s) => s.category === cat)
           return (
             <div key={cat}>
-              <div className="flex items-center gap-4 mb-8">
+              <div className="flex items-center gap-4 mb-5 sm:mb-8">
                 <span className={`text-sm font-800 px-4 py-1.5 rounded-full ${categoryBadgeColors[cat] ?? 'bg-teal-soft text-navy'}`}>
                   {cat}
                 </span>
@@ -63,7 +63,7 @@ export default async function ServicesPage() {
                 {catServices.map((s) => (
                   <div
                     key={s._id}
-                    className={`relative bg-white rounded-3xl p-7 border-2 transition-all duration-200 flex flex-col
+                    className={`relative bg-white rounded-3xl p-6 sm:p-7 border-2 transition-all duration-200 flex flex-col
                       ${s.available === false
                         ? 'opacity-60 border-gray-200'
                         : `hover:-translate-y-1 hover:shadow-lg ${categoryColors[cat] ?? 'border-teal-soft'}`
@@ -82,7 +82,7 @@ export default async function ServicesPage() {
                     )}
 
                     {(s.price || s.duration || s.sessions) && (
-                      <div className="flex items-center gap-2 mt-5 flex-nowrap overflow-x-auto">
+                      <div className="flex items-center gap-2 mt-5 flex-wrap">
                         {s.duration && (
                           <span className="bg-cream text-navy/60 text-xs font-700 px-3 py-1 rounded-full shrink-0 whitespace-nowrap">
                             ⏱ {s.duration}
@@ -127,7 +127,7 @@ export default async function ServicesPage() {
             <h3 className="text-2xl font-900 text-white mb-1">Nu știi cu ce serviciu să începi?</h3>
             <p className="text-white/60">Contactează-ne și îți recomandăm programul potrivit pentru tine.</p>
           </div>
-          <Link href="/contact" className="bg-teal text-navy font-900 px-8 py-3.5 rounded-full hover:brightness-110 transition-all whitespace-nowrap shrink-0">
+          <Link href="/contact" className="bg-teal text-navy font-900 px-6 sm:px-8 py-3.5 rounded-full hover:brightness-110 transition-all sm:whitespace-nowrap shrink-0">
             Programează o consultație →
           </Link>
         </div>

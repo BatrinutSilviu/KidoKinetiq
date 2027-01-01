@@ -24,8 +24,8 @@ export default async function AboutPage() {
       />
 
       {/* Story section */}
-      <section className="bg-white py-16 px-6">
-        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <section className="bg-white py-12 sm:py-16 px-5 sm:px-6">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-center">
           <div>
             <h2 className="text-3xl font-900 text-navy mb-5">Cine suntem</h2>
             <div className="space-y-4 text-navy/65 leading-relaxed">
@@ -55,7 +55,7 @@ export default async function AboutPage() {
               { number: '12', label: 'Servicii oferite' },
               { number: '100%', label: 'Dedicare' },
             ].map((stat) => (
-              <div key={stat.label} className="bg-cream rounded-3xl p-6 text-center hover:-translate-y-1 transition-transform duration-200">
+              <div key={stat.label} className="bg-cream rounded-3xl p-4 sm:p-6 text-center hover:-translate-y-1 transition-transform duration-200">
                 <div className="text-4xl font-900 text-teal mb-1">{stat.number}</div>
                 <div className="text-navy/60 text-sm font-700">{stat.label}</div>
               </div>
@@ -65,16 +65,16 @@ export default async function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="bg-teal-soft py-16 px-6 rounded-t-[2.5rem]">
+      <section className="bg-teal-soft py-12 sm:py-16 px-5 sm:px-6 rounded-t-[2.5rem]">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-900 text-navy text-center mb-12">Valorile noastre</h2>
+          <h2 className="text-3xl font-900 text-navy text-center mb-8 sm:mb-12">Valorile noastre</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               { icon: '🎮', title: 'Terapie prin joacă', desc: 'Integrăm jocul în fiecare ședință — un copil fericit progresează mai repede.' },
               { icon: '🔬', title: 'Bazat pe dovezi', desc: 'Metodele noastre sunt fundamentate în cercetare clinică actuală și validare internațională.' },
               { icon: '👨‍👩‍👧', title: 'Centrat pe familie', desc: 'Implicăm părinții activ în terapie — succesul continuă și acasă.' },
             ].map((v) => (
-              <div key={v.title} className="bg-white rounded-3xl p-8 text-center hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
+              <div key={v.title} className="bg-white rounded-3xl p-6 sm:p-8 text-center hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
                 <span className="text-5xl mb-5 block">{v.icon}</span>
                 <h3 className="font-800 text-navy text-xl mb-3">{v.title}</h3>
                 <p className="text-navy/60 text-sm leading-relaxed">{v.desc}</p>
@@ -85,21 +85,21 @@ export default async function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="bg-white py-16 px-6">
+      <section className="bg-white py-12 sm:py-16 px-5 sm:px-6">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8 sm:mb-12">
             <h2 className="text-3xl font-900 text-navy mb-3">Echipa noastră</h2>
             <p className="text-navy/55">Oamenii dedicați din spatele fiecărei ședințe de terapie</p>
           </div>
 
 {team.length > 0 && (
-            <div className="flex flex-wrap justify-center gap-8">
+            <div className="flex flex-wrap justify-center gap-5 sm:gap-8">
               {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
               {team.map((member: any) => (
-                <div key={member._id} className="bg-cream rounded-3xl p-8 text-center hover:-translate-y-1 hover:shadow-lg transition-all duration-200 w-72 flex flex-col">
+                <div key={member._id} className="bg-cream rounded-3xl p-6 sm:p-8 text-center hover:-translate-y-1 hover:shadow-lg transition-all duration-200 w-full max-w-sm sm:w-72 flex flex-col">
                   <div className="relative w-28 h-28 mx-auto mb-5 rounded-full overflow-hidden bg-teal-soft">
                     {member.photo ? (
-                      <Image src={urlFor(member.photo).width(256).height(256).url()} alt={member.name} fill className="object-cover" />
+                      <Image src={urlFor(member.photo).width(256).height(256).url()} alt={member.name} fill sizes="112px" className="object-cover" />
                     ) : member.gender === 'female' ? (
                       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                         {/* Hair — taller ellipse behind head */}
@@ -140,7 +140,7 @@ export default async function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-navy rounded-t-[2.5rem] py-16 px-6">
+      <section className="bg-navy rounded-t-[2.5rem] py-12 sm:py-16 px-5 sm:px-6">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-3xl font-900 text-white mb-4">Hai să ne cunoaștem</h2>
           <p className="text-white/60 mb-8 leading-relaxed">Programează o evaluare inițială și află cum te putem ajuta.</p>

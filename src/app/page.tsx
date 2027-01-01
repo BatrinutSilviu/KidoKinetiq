@@ -22,11 +22,11 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(practice)} />
       {/* Hero */}
-      <section className="relative overflow-hidden bg-cream py-16 sm:py-28 px-6">
+      <section className="relative overflow-hidden bg-cream py-12 sm:py-28 px-5 sm:px-6">
         <HeroShapes />
 
-        <div className="relative max-w-3xl mx-auto text-center">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-900 text-navy leading-[1.1] mb-8">
+        <div className="relative max-w-3xl lg:max-w-5xl mx-auto text-center">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-900 text-navy leading-[1.1] mb-6 sm:mb-8">
             Echilibru pentru copil.<br />
             Echilibru pentru{' '}
             <span className="relative inline-block">
@@ -35,7 +35,7 @@ export default async function HomePage() {
             </span>
           </h1>
 
-          <p className="text-navy/60 text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+          <p className="text-navy/60 text-lg max-w-xl mx-auto mb-8 sm:mb-10 leading-relaxed">
             Recuperare și profilaxie pediatrică și perinatală — terapii motrice, acvatice și complementare în confortul propriului cămin.
           </p>
 
@@ -57,14 +57,14 @@ export default async function HomePage() {
       </section>
 
       {/* Services preview */}
-      <section className="relative overflow-hidden bg-teal-soft rounded-t-[2.5rem] py-14 sm:py-20 px-6">
+      <section className="relative overflow-hidden bg-teal-soft rounded-t-[2.5rem] py-12 sm:py-20 px-5 sm:px-6">
         <PageHeaderShapes />
         <div className="relative max-w-6xl mx-auto">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8 sm:mb-14">
             <span className="inline-block bg-teal text-navy font-700 text-xs px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
               Ce oferim
             </span>
-            <h2 className="text-4xl font-900 text-navy">Serviciile noastre</h2>
+            <h2 className="text-3xl sm:text-4xl font-900 text-navy">Serviciile noastre</h2>
           </div>
 
           {services.length > 0 ? (
@@ -73,7 +73,7 @@ export default async function HomePage() {
               {services.slice(0, 6).map((s: any) => (
                 <div
                   key={s._id}
-                  className="bg-white rounded-3xl p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200"
+                  className="bg-white rounded-3xl p-6 sm:p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200"
                 >
                   {s.icon && <span className="text-4xl mb-4 block">{s.icon}</span>}
                   <h3 className="font-800 text-navy text-lg mb-2">{s.title}</h3>
@@ -91,7 +91,7 @@ export default async function HomePage() {
                 { icon: '👶', title: 'Masaj Bebe & Baby Aqua Gym' },
                 { icon: '🧠', title: 'Bandajare Neuromusculară' },
               ].map((s) => (
-                <div key={s.title} className="bg-white rounded-3xl p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
+                <div key={s.title} className="bg-white rounded-3xl p-6 sm:p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
                   <span className="text-4xl mb-4 block">{s.icon}</span>
                   <h3 className="font-800 text-navy text-lg">{s.title}</h3>
                 </div>
@@ -99,7 +99,7 @@ export default async function HomePage() {
             </div>
           )}
 
-          <div className="text-center mt-12">
+          <div className="text-center mt-8 sm:mt-12">
             <Link
               href="/servicii"
               className="inline-block border-2 border-navy text-navy font-800 px-8 py-3 rounded-full hover:bg-navy hover:text-white transition-colors"
@@ -111,13 +111,13 @@ export default async function HomePage() {
       </section>
 
       {/* Why us */}
-      <section className="bg-cream py-14 sm:py-20 px-6">
+      <section className="bg-cream py-12 sm:py-20 px-5 sm:px-6">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8 sm:mb-14">
             <span className="inline-block bg-purple-soft text-navy font-700 text-xs px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
               De ce noi
             </span>
-            <h2 className="text-4xl font-900 text-navy">Abordarea noastră</h2>
+            <h2 className="text-3xl sm:text-4xl font-900 text-navy">Abordarea noastră</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -126,7 +126,7 @@ export default async function HomePage() {
               { icon: '🔬', title: 'Bazat pe dovezi', desc: 'Metodele noastre sunt fundamentate în cercetare clinică actuală și validate internațional.' },
               { icon: '💛', title: 'Centrat pe familie', desc: 'Implicăm părinții activ în terapie — succesul continuă și acasă.' },
             ].map((v) => (
-              <div key={v.title} className="bg-white rounded-3xl p-8 text-center hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
+              <div key={v.title} className="bg-white rounded-3xl p-6 sm:p-8 text-center hover:-translate-y-1 hover:shadow-lg transition-all duration-200">
                 <span className="text-5xl mb-5 block">{v.icon}</span>
                 <h3 className="font-800 text-navy text-xl mb-3">{v.title}</h3>
                 <p className="text-navy/60 text-sm leading-relaxed">{v.desc}</p>
@@ -138,13 +138,13 @@ export default async function HomePage() {
 
       {/* Testimonials */}
       {testimonials.length > 0 && (
-        <section className="bg-purple-soft rounded-t-[2.5rem] py-20 px-6">
+        <section className="bg-purple-soft rounded-t-[2.5rem] py-12 sm:py-20 px-5 sm:px-6">
           <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-14">
+            <div className="text-center mb-8 sm:mb-14">
               <span className="inline-block bg-purple text-white font-700 text-xs px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
                 Testimoniale
               </span>
-              <h2 className="text-4xl font-900 text-navy">Ce spun părinții</h2>
+              <h2 className="text-3xl sm:text-4xl font-900 text-navy">Ce spun părinții</h2>
             </div>
             <TestimonialsPreview testimonials={testimonials} />
           </div>
@@ -153,13 +153,13 @@ export default async function HomePage() {
 
       {/* Blog preview */}
       {posts.length > 0 && (
-        <section className="bg-cream py-20 px-6">
+        <section className="bg-cream py-12 sm:py-20 px-5 sm:px-6">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-14">
+            <div className="text-center mb-8 sm:mb-14">
               <span className="inline-block bg-teal-soft text-navy font-700 text-xs px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
                 Blog
               </span>
-              <h2 className="text-4xl font-900 text-navy">Ultimele articole</h2>
+              <h2 className="text-3xl sm:text-4xl font-900 text-navy">Ultimele articole</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
@@ -168,7 +168,7 @@ export default async function HomePage() {
               ))}
             </div>
             <div className="text-center mt-10">
-              <Link href="/blog" className="text-navy font-800 hover:text-teal transition-colors">
+              <Link href="/blog" className="inline-block py-3 text-navy font-800 hover:text-teal transition-colors">
                 Toate articolele →
               </Link>
             </div>
@@ -177,11 +177,11 @@ export default async function HomePage() {
       )}
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-navy rounded-t-[2.5rem] py-14 sm:py-20 px-6">
+      <section className="relative overflow-hidden bg-navy rounded-t-[2.5rem] py-12 sm:py-20 px-5 sm:px-6">
         <DarkShapes />
         <div className="relative max-w-2xl mx-auto text-center">
           <span className="text-5xl mb-6 block">🌟</span>
-          <h2 className="text-4xl font-900 text-white mb-5">Începe recuperarea astăzi</h2>
+          <h2 className="text-3xl sm:text-4xl font-900 text-white mb-5">Începe recuperarea astăzi</h2>
           <p className="text-white/70 mb-10 text-lg leading-relaxed">
             Contactează-ne pentru o evaluare inițială și un plan de terapie personalizat.
           </p>
